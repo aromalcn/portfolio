@@ -389,7 +389,7 @@ const Hero = () => {
             style={{ display: 'flex', justifyContent: 'center' }}
           >
             <img 
-              src="/src/assets/aromal_v2.jpg" 
+              src={heroImage} 
               alt="Aromal" 
               style={{ 
                 width: '100%', 
