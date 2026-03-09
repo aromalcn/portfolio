@@ -2,8 +2,9 @@ import React, { useState, useEffect } from "react";
 import {
   Github,
   Linkedin,
-  Twitter,
+  MessageCircle,
   Mail,
+  Instagram,
   ChevronRight,
   ExternalLink,
   Code2,
@@ -20,6 +21,86 @@ import {
   Palette,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+
+// Import Assets
+import heroImage from "./assets/aromal_v2.jpg";
+import vacayhomeImg from "./assets/vacayhome.png";
+import grihasthashramamImg from "./assets/grihasthashramam.png";
+import safecampustrackerImg from "./assets/safecampustracker.png";
+import careconnectImg from "./assets/careconnect.png";
+import pooyamkuttyheightsImg from "./assets/pooyamkuttyheights.png";
+
+const Background = () => {
+  const stars = Array.from({ length: 80 }).map((_, i) => ({
+    id: i,
+    size: Math.random() * 2 + 1,
+    top: `${Math.random() * 100}%`,
+    left: `${Math.random() * 100}%`,
+    delay: Math.random() * 5,
+    duration: Math.random() * 3 + 2,
+  }));
+
+  const shootingStars = Array.from({ length: 3 }).map((_, i) => ({
+    id: i,
+    top: `${Math.random() * 50}%`,
+    left: `${Math.random() * 100}%`,
+    delay: Math.random() * 20,
+  }));
+
+  return (
+    <div className="stars-container">
+      {stars.map((star) => (
+        <div
+          key={star.id}
+          className="star"
+          style={{
+            width: star.size,
+            height: star.size,
+            top: star.top,
+            left: star.left,
+            animation: `twinkle ${star.duration}s infinite ${star.delay}s`,
+          }}
+        />
+      ))}
+      {shootingStars.map((s) => (
+        <div
+          key={s.id}
+          className="star"
+          style={{
+            width: "2px",
+            height: "2px",
+            top: s.top,
+            left: s.left,
+            boxShadow: "0 0 10px 2px white",
+            animation: `shootingStar 10s infinite ${s.delay}s linear`,
+          }}
+        />
+      ))}
+      <div
+        className="nebula"
+        style={{
+          width: "400px",
+          height: "400px",
+          top: "10%",
+          left: "20%",
+          background: "var(--primary)",
+          animation: "float 20s infinite ease-in-out",
+        }}
+      />
+      <div
+        className="nebula"
+        style={{
+          width: "300px",
+          height: "300px",
+          bottom: "20%",
+          right: "15%",
+          background: "var(--secondary)",
+          animation: "float 25s infinite ease-in-out reverse",
+        }}
+      />
+    </div>
+  );
+};
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -66,7 +147,7 @@ const Navbar = () => {
             letterSpacing: "-1px",
           }}
         >
-          AROMAL<span className="highlight">.</span>
+          AROMAL
         </a>
 
         {/* Desktop Nav */}
@@ -505,22 +586,44 @@ const Edge = () => {
 const Projects = () => {
   const projects = [
     {
-      title: "SaaS Landing Page",
-      category: "Web App",
-      desc: "A high-conversion landing page for a modern software platform.",
+      title: "VacayHome",
+      category: "Full-Stack SaaS",
+      desc: "A high-performance vacation rental booking platform with interactive maps and automated reporting.",
       color: "#7f0df2",
+      link: "https://vacayhome.netlify.app",
+      image: vacayhomeImg,
     },
     {
-      title: "E-commerce Portal",
-      category: "Full Stack",
-      desc: "Fully functional online store with secure payment and admin panel.",
+      title: "Grihasthashramam",
+      category: "Full-Stack Temple Portal",
+      desc: "A spiritual sanctuary platform for Veda Kaveri Teerthashram featuring the world's largest Sree Chakra Maha Meru, with integrated e-commerce and secure community access.",
+      color: "#ffaa00",
+      link: "https://grihasthramam.netlify.app",
+      image: grihasthashramamImg,
+    },
+    {
+      title: "SafeCampusTracker",
+      category: "Geo-Tracking",
+      desc: "A social impact utility application providing real-time geographical tracking and safety incident reporting.",
       color: "#00f2ff",
+      link: "https://safecampustrackerr.netlify.app",
+      image: safecampustrackerImg,
     },
     {
-      title: "Analytics Dashboard",
-      category: "UI/UX Design",
-      desc: "Real-time data visualization dashboard for business metrics.",
+      title: "CareConnect",
+      category: "AI Platform",
+      desc: "A privacy-first mental well-being tracker featuring client-side AI sentiment analysis and simulated crisis detection.",
       color: "#ff007f",
+      link: "https://careconn.netlify.app",
+      image: careconnectImg,
+    },
+    {
+      title: "PooyamkuttyHeights",
+      category: "UI/UX Design",
+      desc: "A visually stunning, highly interactive landing experience driven by advanced motion graphics.",
+      color: "#ffaa00",
+      link: "https://pooyamkutyheights.netlify.app",
+      image: pooyamkuttyheightsImg,
     },
   ];
 
@@ -548,13 +651,6 @@ const Projects = () => {
               A curation of my best works across various domains.
             </p>
           </div>
-          <a
-            href="#"
-            className="btn btn-outline"
-            style={{ borderRadius: "12px" }}
-          >
-            View All Projects <ChevronRight size={18} />
-          </a>
         </div>
 
         <div
@@ -570,8 +666,19 @@ const Projects = () => {
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-              style={{ group: "true" }}
+              whileHover={{ y: -5, background: "rgba(255, 255, 255, 0.05)", borderColor: "rgba(255, 255, 255, 0.15)" }}
+              transition={{ delay: index * 0.1, duration: 0.3 }}
+              style={{ 
+                display: "flex", 
+                flexDirection: "column", 
+                height: "100%",
+                padding: "1.2rem",
+                borderRadius: "32px",
+                background: "rgba(255, 255, 255, 0.03)",
+                border: "1px solid rgba(255, 255, 255, 0.08)",
+                backdropFilter: "blur(10px)",
+                cursor: "pointer"
+              }}
             >
               <div
                 style={{
@@ -582,21 +689,33 @@ const Projects = () => {
                   marginBottom: "1.5rem",
                   position: "relative",
                   overflow: "hidden",
-                  border: "1px solid var(--border)",
+                  flexShrink: 0
                 }}
               >
-                <div
-                  style={{
-                    position: "absolute",
-                    inset: 0,
-                    background: `linear-gradient(135deg, ${project.color}22, transparent)`,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                  }}
-                >
-                  <ExternalLink size={40} opacity={0.2} />
-                </div>
+                {project.image ? (
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    style={{
+                      width: "100%",
+                      height: "100%",
+                      objectFit: "cover",
+                    }}
+                  />
+                ) : (
+                  <div
+                    style={{
+                      position: "absolute",
+                      inset: 0,
+                      background: `linear-gradient(135deg, ${project.color}22, transparent)`,
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                    }}
+                  >
+                    <ExternalLink size={40} opacity={0.2} />
+                  </div>
+                )}
               </div>
               <span
                 style={{
@@ -620,19 +739,23 @@ const Projects = () => {
               <p style={{ color: "var(--text-muted)", marginBottom: "1.5rem" }}>
                 {project.desc}
               </p>
-              <a
-                href="#"
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "0.5rem",
-                  fontWeight: 600,
-                  fontSize: "0.9rem",
-                  color: "#fff",
-                }}
-              >
-                Look at project <ArrowUpRight size={16} />
-              </a>
+              <div style={{ marginTop: "auto" }}>
+                <a
+                  href={project.link || "#"}
+                  target={project.link && project.link !== "#" ? "_blank" : "_self"}
+                  rel="noopener noreferrer"
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "0.5rem",
+                    fontWeight: 600,
+                    fontSize: "0.9rem",
+                    color: "#fff",
+                  }}
+                >
+                  Look at project <ArrowUpRight size={16} />
+                </a>
+              </div>
             </motion.div>
           ))}
         </div>
@@ -708,15 +831,15 @@ const Contact = () => {
       <div className="container">
         <div
           style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
-            gap: "5rem",
+            maxWidth: "600px",
+            margin: "0 auto",
+            textAlign: "center"
           }}
         >
           <div>
             <h2
               className="section-title"
-              style={{ textAlign: "left", marginBottom: "1rem" }}
+              style={{ marginBottom: "1rem" }}
             >
               Let's <span className="highlight">Build</span> Something
             </h2>
@@ -727,12 +850,16 @@ const Contact = () => {
                 marginBottom: "3rem",
               }}
             >
-              Interested in working together? Drop me a message and I'll get
-              back to you as soon as possible.
+              Interested in working together? Reach out via any of the platforms below.
             </p>
 
             <div
-              style={{ display: "flex", flexDirection: "column", gap: "2rem" }}
+              style={{ 
+                display: "flex", 
+                flexDirection: "column", 
+                gap: "2rem",
+                alignItems: "center"
+              }}
             >
               <div
                 style={{ display: "flex", alignItems: "center", gap: "1.5rem" }}
@@ -751,7 +878,7 @@ const Contact = () => {
                 >
                   <Mail size={24} />
                 </div>
-                <div>
+                <div style={{ textAlign: "left" }}>
                   <p
                     style={{
                       fontSize: "0.8rem",
@@ -789,7 +916,7 @@ const Contact = () => {
                 >
                   <Linkedin size={24} />
                 </div>
-                <div>
+                <div style={{ textAlign: "left" }}>
                   <p
                     style={{
                       fontSize: "0.8rem",
@@ -806,11 +933,12 @@ const Contact = () => {
               </div>
             </div>
 
-            <div style={{ display: "flex", gap: "1rem", marginTop: "4rem" }}>
+            <div style={{ display: "flex", gap: "1rem", marginTop: "4rem", justifyContent: "center" }}>
               {[
-                { Icon: Github, href: "https://github.com" },
+                { Icon: Github, href: "https://github.com/aromalcn" },
                 { Icon: Linkedin, href: "https://www.linkedin.com/in/aromalcnattianchira" },
-                { Icon: Twitter, href: "https://twitter.com" }
+                { Icon: Instagram, href: "https://www.instagram.com/_nattianchira_/" },
+                { Icon: MessageCircle, href: "https://wa.me/917012629742" }
               ].map(({ Icon, href }, i) => (
                 <a
                   key={i}
@@ -832,97 +960,6 @@ const Contact = () => {
               ))}
             </div>
           </div>
-
-          <div
-            className="glass"
-            style={{ padding: "3rem", borderRadius: "32px" }}
-          >
-            <form
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                gap: "1.5rem",
-              }}
-            >
-              <div
-                style={{
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "0.5rem",
-                }}
-              >
-                <label style={{ fontSize: "0.9rem", fontWeight: 500 }}>
-                  Full Name
-                </label>
-                <input
-                  type="text"
-                  placeholder="John Doe"
-                  style={{
-                    background: "rgba(255,255,255,0.05)",
-                    border: "1px solid var(--glass-border)",
-                    padding: "1rem",
-                    borderRadius: "12px",
-                    color: "#fff",
-                    outline: "none",
-                  }}
-                />
-              </div>
-              <div
-                style={{
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "0.5rem",
-                }}
-              >
-                <label style={{ fontSize: "0.9rem", fontWeight: 500 }}>
-                  Email Address
-                </label>
-                <input
-                  type="email"
-                  placeholder="john@example.com"
-                  style={{
-                    background: "rgba(255,255,255,0.05)",
-                    border: "1px solid var(--glass-border)",
-                    padding: "1rem",
-                    borderRadius: "12px",
-                    color: "#fff",
-                    outline: "none",
-                  }}
-                />
-              </div>
-              <div
-                style={{
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "0.5rem",
-                }}
-              >
-                <label style={{ fontSize: "0.9rem", fontWeight: 500 }}>
-                  Message
-                </label>
-                <textarea
-                  rows="4"
-                  placeholder="How can I help you?"
-                  style={{
-                    background: "rgba(255,255,255,0.05)",
-                    border: "1px solid var(--glass-border)",
-                    padding: "1rem",
-                    borderRadius: "12px",
-                    color: "#fff",
-                    outline: "none",
-                    resize: "none",
-                  }}
-                ></textarea>
-              </div>
-              <button
-                type="submit"
-                className="btn btn-primary"
-                style={{ width: "100%", marginTop: "1rem" }}
-              >
-                Send Message
-              </button>
-            </form>
-          </div>
         </div>
       </div>
     </section>
@@ -942,7 +979,7 @@ const Footer = () => {
             letterSpacing: "-1px",
           }}
         >
-          AROMAL<span className="highlight">.</span>
+          AROMAL
         </a>
         <p
           style={{
@@ -951,37 +988,16 @@ const Footer = () => {
             fontSize: "0.9rem",
           }}
         >
-          © 2024 Aromal. Built with passion and AI Speed.<br />
+          Built with passion and AI Speed.
           <a 
             href="https://mail.google.com/mail/?view=cm&fs=1&to=parzival9933kz@gmail.com" 
             target="_blank" 
             rel="noopener noreferrer"
-            style={{ color: "var(--primary)", marginTop: "0.5rem", display: "inline-block" }}
+            style={{ color: "var(--primary)", marginTop: "0.5rem", display: "block" }}
           >
             parzival9933kz@gmail.com
           </a>
         </p>
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "center",
-            gap: "2rem",
-            marginTop: "2rem",
-          }}
-        >
-          <a
-            href="#"
-            style={{ color: "var(--text-muted)", fontSize: "0.8rem" }}
-          >
-            Privacy Policy
-          </a>
-          <a
-            href="#"
-            style={{ color: "var(--text-muted)", fontSize: "0.8rem" }}
-          >
-            Terms of Service
-          </a>
-        </div>
       </div>
     </footer>
   );
@@ -1029,6 +1045,7 @@ function App() {
         }
       `}</style>
       <Navbar />
+      <Background />
       <main>
         <Hero />
         <Skills />
